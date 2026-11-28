@@ -31,8 +31,8 @@ export const profile = {
   // Hero (follows the approved design)
   hero: {
     greeting: "Hello, I'm",
-    displayName: 'Ahmed Mohammed',
-    altName: 'أحمد محمد',
+    displayName: 'Ahmed AL-Talool',
+    altName: 'أحمد محمد الطلول',
     headline: 'IT Support & Systems Development Specialist',
     slogan: 'I turn technical challenges into working solutions, to make a real difference.',
     motto: ['Bigger ambition,', 'and able to reach it'],

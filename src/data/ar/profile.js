@@ -30,7 +30,7 @@ export const profile = {
   hero: {
     greeting: 'مرحباً.. أنا',
     displayName: 'أحمد محمد',
-    altName: 'Ahmed Mohammed',
+    altName: 'Ahmed Mohammed AL-Talool',
     headline: 'أخصائي دعم تقني وتطوير الأنظمة',
     slogan: 'أحول التحديات التقنية إلى حلول مبتكرة … لأصنع فرقاً حقيقياً',
     motto: ['طموح أكبر ..', 'وقادر على تحقيقه'],
