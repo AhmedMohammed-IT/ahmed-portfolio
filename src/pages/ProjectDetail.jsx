@@ -51,6 +51,9 @@ export default function ProjectDetail() {
           </div>
           <h1 className={styles.title}>{project.name}</h1>
           <p className={styles.tagline}>{project.tagline}</p>
+          <p className={styles.role}>
+            <strong>{ui.home.role}:</strong> {project.role}
+          </p>
           <ProjectLinks links={project.links} githubLabel={listCopy.github} liveLabel={listCopy.liveDemo} />
         </header>
 

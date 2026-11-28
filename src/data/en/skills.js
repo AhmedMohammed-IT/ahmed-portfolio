@@ -1,3 +1,23 @@
+/** The icon tiles and level bars of the skills panel. Levels: 3 daily use · 2 working · 1 building. */
+export const skillHighlights = {
+  tiles: [
+    { icon: 'siReact', name: 'React' },
+    { icon: 'siNodedotjs', name: 'Node.js' },
+    { icon: 'siMysql', name: 'MySQL' },
+    { icon: 'siJavascript', name: 'JavaScript' },
+    { lucide: 'monitor', name: 'Windows' },
+    { lucide: 'network', name: 'Networking basics' },
+    { lucide: 'headset', name: 'Tech support' },
+    { icon: 'siGit', name: 'Git & GitHub' },
+  ],
+  bars: [
+    { label: 'Technical troubleshooting', level: 3, text: 'Daily use' },
+    { label: 'Application & user support', level: 3, text: 'Daily use' },
+    { label: 'Windows, systems & basic networking', level: 2, text: 'Working knowledge' },
+    { label: 'Web development', level: 1, text: 'Building through projects' },
+  ],
+}
+
 /**
  * Skills, grouped by how they are used. This is the single place skills are listed on the site
  * (the separate tech-stack grid was removed because it repeated these items).

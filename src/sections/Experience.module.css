@@ -1,0 +1,89 @@
+.card {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 16px var(--card-pad);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-inline-start: 22px;
+  border-inline-start: 2px solid var(--accent-line);
+}
+
+.job::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  inset-inline-start: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #2f78e0, #14439b);
+  color: #fff;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.company {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.period {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+}
+
+.flip {
+  rotate: 180deg;
+}
+
+.details {
+  width: 100%;
+  min-width: 0;
+}
+
+.row {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+
+.toggle {
+  white-space: nowrap;
+}
+
+.details[hidden] {
+  display: none;
+}

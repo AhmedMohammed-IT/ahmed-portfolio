@@ -1,43 +1,24 @@
-/* Icon-only circle on mobile (matches ThemeToggle exactly, so the two sit together neatly);
-   expands into a labelled pill once the navbar has room, at the desktop breakpoint. */
 .toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    background-color 0.2s var(--ease);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: border-color 0.2s var(--ease);
 }
 
 .toggle:hover {
-  color: var(--accent);
   border-color: var(--accent-line);
-  background: var(--accent-soft);
 }
 
-.label {
-  display: none;
-}
-
-@media (min-width: 961px) {
+@media (max-width: 370px) {
   .toggle {
-    width: auto;
-    padding-inline: 14px;
-    border-radius: 999px;
-  }
-
-  .label {
-    display: inline;
+    width: 32px;
+    height: 32px;
   }
 }

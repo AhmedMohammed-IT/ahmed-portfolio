@@ -12,6 +12,7 @@ import NotFound from '@/pages/NotFound'
 
 // Case-study pages are split into their own chunk so the home page stays light.
 const ProjectDetail = lazy(() => import('@/pages/ProjectDetail'))
+const AllProjects = lazy(() => import('@/pages/AllProjects'))
 
 export default function App() {
   const { ui } = useContent()
@@ -30,6 +31,7 @@ export default function App() {
         <Suspense fallback={<p className="container sr-only">{ui.common.loading}</p>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<AllProjects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

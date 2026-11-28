@@ -28,12 +28,23 @@ export const profile = {
     { icon: 'briefcase', text: 'On-site or remote, anywhere in Saudi Arabia' },
   ],
 
-  // Hero "terminal" card: headline numbers from current work (details live in Experience).
-  terminal: [
-    { command: 'cases --daily', output: '~100 customer & partner cases' },
-    { command: 'accounts --verified', output: '6,000+ user & partner accounts' },
-    { command: 'it-support --users', output: '~15 staff kept working' },
-    { command: 'build --current', output: 'Multi-branch restaurant ordering system' },
+  // Hero (follows the approved design)
+  hero: {
+    greeting: "Hello, I'm",
+    displayName: 'Ahmed Mohammed',
+    altName: 'أحمد محمد',
+    headline: 'IT Support & Systems Development Specialist',
+    slogan: 'I turn technical challenges into working solutions, to make a real difference.',
+    motto: ['Bigger ambition,', 'and able to reach it'],
+    portraitAlt: 'Portrait of Ahmed Mohammed',
+  },
+
+  // Numbers from the approved CV only
+  stats: [
+    { icon: 'inbox', value: '~100', label: 'support cases handled daily' },
+    { icon: 'target', value: '96%+', label: 'resolved at first contact' },
+    { icon: 'userCheck', value: '6,000+', label: 'accounts activated and verified' },
+    { icon: 'award', value: '3', label: 'specialist certificates' },
   ],
 }
 

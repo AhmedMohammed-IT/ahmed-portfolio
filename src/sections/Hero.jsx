@@ -1,90 +1,69 @@
-import { ArrowLeft, ArrowRight, Download } from 'lucide-react'
+import { ChevronDown, Download, Hand, Mouse, Send } from 'lucide-react'
 import { useContent } from '@/context/LocaleContext'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { SocialLink } from '@/components/ui/SocialLink'
-import { TerminalCard } from '@/components/cards/TerminalCard'
+import { HeroScene } from '@/components/art/HeroScene'
 import styles from './Hero.module.css'
 
 export function Hero() {
-  const { profile, socialLinks, ui, projects, dir } = useContent()
-  // With no published projects, the main call to action points to the About section instead.
-  const hasProjects = projects.length > 0
-  // A "forward" arrow points left in RTL, since that's the reading-forward direction there.
-  const ForwardIcon = dir === 'rtl' ? ArrowLeft : ArrowRight
+  const { profile, ui, locale } = useContent()
+  const { hero } = profile
+  const altLang = locale === 'ar' ? 'en' : 'ar'
 
   // Each piece rises in one after the other; --d sets its delay.
-  const rise = (delay) => ({ className: styles.rise, style: { '--d': `${delay}ms` } })
+  const rise = (delay, extra = '') => ({ className: `${styles.rise} ${extra}`.trim(), style: { '--d': `${delay}ms` } })
 
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
-      <div className={`container ${styles.grid}`}>
+      <HeroScene />
+
+      <div className={`container ${styles.stage}`}>
         <div className={styles.copy}>
-          <p {...rise(0)}>
-            <span className={styles.kicker}>
-              <span className={styles.dot} aria-hidden="true" />
-              {profile.availability}
+          <p {...rise(0, styles.greetingRow)}>
+            <span className={styles.greeting}>
+              <Hand size={19} aria-hidden="true" />
+              {hero.greeting}
             </span>
           </p>
 
-          <h1 id="hero-title" className={styles.title}>
-            <span {...rise(80)} className={`${styles.rise} ${styles.name}`}>
-              {profile.name}
-            </span>
-            <span {...rise(180)} className={`${styles.rise} ${styles.field}`}>
-              {profile.role}
+          <h1 id="hero-title" {...rise(80, styles.title)}>
+            <span className={styles.name}>{hero.displayName}</span>
+            <span className={styles.altName} lang={altLang} dir="auto">
+              {hero.altName}
             </span>
           </h1>
 
-          <p {...rise(300)} className={`${styles.rise} ${styles.tagline}`}>
-            {profile.tagline}
-          </p>
+          <p {...rise(180, styles.headline)}>{hero.headline}</p>
+          <p {...rise(260, styles.slogan)}>{hero.slogan}</p>
 
-          <div {...rise(420)} className={`${styles.rise} ${styles.actions}`}>
-            <Button
-              href={hasProjects ? '#projects' : '#about'}
-              icon={<ForwardIcon size={18} aria-hidden="true" />}
-              iconPosition="end"
-            >
-              {hasProjects ? ui.common.viewWork : ui.common.aboutMe}
-            </Button>
-            <Button
-              href={profile.cvUrl}
-              download={profile.cvDownloadName}
-              variant="secondary"
-              icon={<Download size={18} aria-hidden="true" />}
-            >
+          <div {...rise(340, styles.actions)}>
+            <a href="#contact" className="pill">
+              <Send size={17} aria-hidden="true" />
+              {ui.common.contactMe}
+            </a>
+            <a href={profile.cvUrl} download={profile.cvDownloadName} className="pill pill-gold">
+              <Download size={18} aria-hidden="true" />
               {ui.common.downloadCv}
-            </Button>
+            </a>
           </div>
 
-          <ul {...rise(540)} className={`${styles.rise} ${styles.facts}`}>
-            {profile.heroFacts.map((fact) => (
-              <li key={fact.text}>
-                <Icon name={fact.icon} size={16} />
-                <span>{fact.text}</span>
-              </li>
-            ))}
-          </ul>
-
-          <ul {...rise(640)} className={`${styles.rise} ${styles.social}`}>
-            {socialLinks
-              .filter((link) => link.id !== 'email')
-              .map((link) => (
-                <li key={link.id}>
-                  <SocialLink link={link} />
-                </li>
-              ))}
-          </ul>
+          <a href="#about" {...rise(460, styles.scroll)}>
+            <Mouse size={26} strokeWidth={1.4} aria-hidden="true" />
+            <span>{ui.home.scroll}</span>
+            <ChevronDown size={15} aria-hidden="true" />
+          </a>
         </div>
 
-        <div {...rise(360)} className={`${styles.rise} ${styles.visual}`}>
-          <TerminalCard
-            title={`${profile.shortName.toLowerCase()}@support — highlights`}
-            lines={profile.terminal}
-            label={`Profile summary: ${profile.terminal.map((l) => `${l.command}: ${l.output}`).join('; ')}`}
-          />
+        <div className={styles.visual}>
+          <img src="/portrait.webp" alt={hero.portraitAlt} width="996" height="1016" fetchPriority="high" className={styles.portrait} />
         </div>
+
+        <p className={styles.motto}>
+          {hero.motto.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+          <svg viewBox="0 0 130 36" aria-hidden="true" focusable="false">
+            <path d="M3 31C40 14 78 4 127 3c-43 9-78 18-124 28Z" fill="currentColor" />
+          </svg>
+        </p>
       </div>
     </section>
   )

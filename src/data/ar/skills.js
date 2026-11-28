@@ -1,3 +1,23 @@
+/** The icon tiles and level bars of the skills panel. Levels: 3 daily use · 2 working · 1 building. */
+export const skillHighlights = {
+  tiles: [
+    { icon: 'siReact', name: 'React' },
+    { icon: 'siNodedotjs', name: 'Node.js' },
+    { icon: 'siMysql', name: 'MySQL' },
+    { icon: 'siJavascript', name: 'JavaScript' },
+    { lucide: 'monitor', name: 'Windows' },
+    { lucide: 'network', name: 'أساسيات الشبكات' },
+    { lucide: 'headset', name: 'الدعم الفني' },
+    { icon: 'siGit', name: 'Git & GitHub' },
+  ],
+  bars: [
+    { label: 'حل المشكلات التقنية', level: 3, text: 'استخدام يومي' },
+    { label: 'دعم التطبيقات والمستخدمين', level: 3, text: 'استخدام يومي' },
+    { label: 'الأنظمة وWindows والشبكات الأساسية', level: 2, text: 'معرفة عملية' },
+    { label: 'تطوير الويب', level: 1, text: 'أطوّره عبر المشاريع' },
+  ],
+}
+
 /**
  * Skills, grouped — Arabic. Keep the same ids/levels/shape as ../en/skills.js.
  * Product and language names (HTML, React, Git…) stay in Latin script, as is standard practice.

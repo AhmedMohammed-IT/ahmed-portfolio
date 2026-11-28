@@ -1,23 +1,20 @@
 import { useId, useState } from 'react'
-import { Download, Mail, Phone, Send } from 'lucide-react'
+import { ChevronDown, PenLine, Phone, Send } from 'lucide-react'
 import { useContent } from '@/context/LocaleContext'
-import { SectionTitle } from '@/components/ui/SectionTitle'
-import { Reveal } from '@/components/ui/Reveal'
-import { Button } from '@/components/ui/Button'
 import { CopyButton } from '@/components/ui/CopyButton'
 import { BrandIcon } from '@/components/ui/BrandIcon'
+import { isExternal } from '@/utils/links'
 import styles from './Contact.module.css'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const INITIAL = { name: '', email: '', subject: '', message: '' }
 
-export function Contact({ index }) {
+export function Contact() {
   const { profile, socialLinks, ui } = useContent()
-  const copy = ui.sections.contact
   const text = ui.contact
   const formId = useId()
-  const linkedin = socialLinks.find((link) => link.id === 'linkedin')
 
+  const [open, setOpen] = useState(false)
   const [values, setValues] = useState(INITIAL)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
@@ -65,118 +62,85 @@ export function Contact({ index }) {
     ) : null
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
-      <div className="container">
-        <SectionTitle id="contact-title" index={index} eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
-
-        <div className={styles.layout}>
-          <Reveal className={styles.info}>
-            <ul className={styles.methods}>
-              <li className={styles.method}>
-                <span className={styles.methodIcon}>
-                  <Mail size={20} aria-hidden="true" />
-                </span>
-                <div className={styles.methodText}>
-                  <span className={styles.label}>{text.emailLabel}</span>
-                  <a href={`mailto:${profile.email}`} className={styles.value}>
-                    {profile.email}
-                  </a>
-                </div>
-                <CopyButton
-                  text={profile.email}
-                  label={text.copy}
-                  copiedLabel={text.copied}
-                  failedLabel={text.copyFailed}
-                />
-              </li>
-
-              {linkedin && (
-                <li className={styles.method}>
-                  <span className={styles.methodIcon}>
-                    <BrandIcon name="linkedin" size={20} />
-                  </span>
-                  <div className={styles.methodText}>
-                    <span className={styles.label}>{linkedin.label}</span>
-                    <a href={linkedin.url} className={styles.value} target="_blank" rel="noreferrer">
-                      {linkedin.url.replace(/^https:\/\/(www\.)?/, '')}
-                    </a>
-                  </div>
-                </li>
-              )}
-
-              {profile.showPhone && (
-                <li className={styles.method}>
-                  <span className={styles.methodIcon}>
-                    <Phone size={20} aria-hidden="true" />
-                  </span>
-                  <div className={styles.methodText}>
-                    <span className={styles.label}>{text.phoneLabel}</span>
-                    <a href={`tel:${profile.phoneIntl}`} className={styles.value}>
-                      {profile.phone}
-                    </a>
-                  </div>
-                </li>
-              )}
-            </ul>
-
-            <div className={styles.cvCard}>
-              <h3 className={styles.cvTitle}>{text.cvTitle}</h3>
-              <p className={styles.cvText}>{text.cvText}</p>
-              <Button
-                href={profile.cvUrl}
-                download={profile.cvDownloadName}
-                variant="secondary"
-                size="sm"
-                icon={<Download size={16} aria-hidden="true" />}
-              >
-                {ui.common.downloadCv}
-              </Button>
-            </div>
-
-          </Reveal>
-
-          <Reveal delay={120}>
-            <form className={styles.form} onSubmit={handleSubmit} noValidate aria-labelledby={`${formId}-title`}>
-              <h3 id={`${formId}-title`} className={styles.formTitle}>
-                {text.form.title}
-              </h3>
-              <p className={styles.note}>{text.form.note}</p>
-
-              <div className={styles.row}>
-                <div className={styles.field}>
-                  <label htmlFor={`${formId}-name`}>{text.form.name}</label>
-                  <input type="text" autoComplete="name" {...fieldProps('name')} />
-                  {renderError('name')}
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor={`${formId}-email`}>{text.form.email}</label>
-                  <input type="email" autoComplete="email" inputMode="email" {...fieldProps('email')} />
-                  {renderError('email')}
-                </div>
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor={`${formId}-subject`}>{text.form.subject}</label>
-                <input type="text" {...fieldProps('subject')} />
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor={`${formId}-message`}>{text.form.message}</label>
-                <textarea rows={5} {...fieldProps('message')} />
-                {renderError('message')}
-              </div>
-
-              <Button type="submit" icon={<Send size={16} aria-hidden="true" />} iconPosition="end">
-                {text.form.send}
-              </Button>
-
-              <p className={styles.status} role="status" aria-live="polite">
-                {sent ? text.form.success : ''}
-              </p>
-            </form>
-          </Reveal>
+    <section id="contact" className={`panel ${styles.card}`} aria-labelledby="contact-title">
+      <div className={styles.intro}>
+        <svg className={styles.plane} viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+          <path d="M116 4 6 46l32 12Z" fill="#f9d49a" />
+          <path d="M116 4 38 58l6 32Z" fill="#c9832f" />
+          <path d="M116 4 38 58l48 18Z" fill="#eeb262" />
+        </svg>
+        <div>
+          <h2 id="contact-title" className={styles.title}>
+            {ui.home.contact}
+          </h2>
+          <p className="panel-sub">{ui.home.contactText}</p>
         </div>
       </div>
+
+      <ul className={styles.links}>
+        {['email', 'github', 'linkedin'].map((id) => socialLinks.find((link) => link.id === id)).filter(Boolean).map((link) => (
+          <li key={link.id}>
+            <a href={link.url} className="pill pill-sm" {...(isExternal(link.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <BrandIcon name={link.id} size={17} />
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {profile.showPhone && (
+        <a href={`tel:${profile.phoneIntl}`} className={styles.mailRow}>
+          <Phone size={16} aria-hidden="true" />
+          <span dir="ltr">{profile.phone}</span>
+        </a>
+      )}
+
+      <div className={styles.bottom}>
+        <div className={styles.mailRow}>
+        <a href={`mailto:${profile.email}`} dir="ltr">
+          {profile.email}
+        </a>
+        <CopyButton text={profile.email} label={text.copy} copiedLabel={text.copied} failedLabel={text.copyFailed} />
+      </div>
+
+      <button type="button" className={styles.write} aria-expanded={open} aria-controls={`${formId}-form`} onClick={() => setOpen((value) => !value)}>
+        <PenLine size={16} aria-hidden="true" />
+        {ui.home.writeMessage}
+        <ChevronDown size={15} aria-hidden="true" />
+      </button>
+      </div>
+
+      <form id={`${formId}-form`} className={styles.form} onSubmit={handleSubmit} noValidate aria-label={text.form.title} hidden={!open}>
+        <p className={styles.note}>{text.form.note}</p>
+        <div className={styles.row}>
+          <div className={styles.field}>
+            <label htmlFor={`${formId}-name`}>{text.form.name}</label>
+            <input type="text" autoComplete="name" {...fieldProps('name')} />
+            {renderError('name')}
+          </div>
+          <div className={styles.field}>
+            <label htmlFor={`${formId}-email`}>{text.form.email}</label>
+            <input type="email" autoComplete="email" inputMode="email" {...fieldProps('email')} />
+            {renderError('email')}
+          </div>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${formId}-subject`}>{text.form.subject}</label>
+          <input type="text" {...fieldProps('subject')} />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${formId}-message`}>{text.form.message}</label>
+          <textarea rows={4} {...fieldProps('message')} />
+          {renderError('message')}
+        </div>
+        <button type="submit" className="pill pill-gold">
+          <Send size={16} aria-hidden="true" />
+          {text.form.send}
+        </button>
+        <p className={styles.status} role="status" aria-live="polite">
+          {sent ? text.form.success : ''}
+        </p>
+      </form>
     </section>
   )
 }

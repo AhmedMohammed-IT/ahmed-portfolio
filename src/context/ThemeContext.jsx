@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const STORAGE_KEY = 'theme'
-const THEME_COLORS = { dark: '#0b1220', light: '#f6f8fc' }
+const THEME_COLORS = { dark: '#050f24', light: '#f5f6fb' }
 
 const ThemeContext = createContext(null)
 

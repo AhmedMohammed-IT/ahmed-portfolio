@@ -18,6 +18,15 @@ import {
   Phone,
   Terminal,
   Wrench,
+  Award,
+  Headset,
+  Inbox,
+  Lightbulb,
+  Network,
+  Target,
+  TrendingUp,
+  UserCheck,
+  Users,
 } from 'lucide-react'
 
 // Data files reference icons by string key, so content stays plain JavaScript.
@@ -41,6 +50,15 @@ const icons = {
   pin: MapPin,
   terminal: Terminal,
   wrench: Wrench,
+  award: Award,
+  headset: Headset,
+  inbox: Inbox,
+  lightbulb: Lightbulb,
+  network: Network,
+  target: Target,
+  trending: TrendingUp,
+  userCheck: UserCheck,
+  users: Users,
 }
 
 export function Icon({ name, size = 18, ...rest }) {

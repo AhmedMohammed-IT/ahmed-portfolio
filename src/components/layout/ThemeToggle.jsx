@@ -10,14 +10,13 @@ export function ThemeToggle() {
   const label = isDark ? ui.common.switchToLight : ui.common.switchToDark
 
   return (
-    <button
-      type="button"
-      className={styles.toggle}
-      onClick={toggleTheme}
-      aria-label={label}
-      title={label}
-    >
-      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+    <button type="button" className={styles.toggle} onClick={toggleTheme} aria-label={label} title={label}>
+      <span className={`${styles.side} ${isDark ? styles.on : ''}`}>
+        <Moon size={15} aria-hidden="true" />
+      </span>
+      <span className={`${styles.side} ${isDark ? '' : styles.on}`}>
+        <Sun size={15} aria-hidden="true" />
+      </span>
     </button>
   )
 }

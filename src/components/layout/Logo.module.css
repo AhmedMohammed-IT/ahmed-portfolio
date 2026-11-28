@@ -1,0 +1,59 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mark {
+  width: 44px;
+  height: 31px;
+  flex: none;
+}
+
+.bar {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+.arabic {
+  font-size: 1.22rem;
+}
+
+@media (max-width: 420px) {
+  .logo {
+    gap: 6px;
+    font-size: 1rem;
+  }
+
+  .mark {
+    width: 32px;
+    height: 23px;
+  }
+
+  .arabic {
+    font-size: 1.04rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .logo {
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+
+  .mark {
+    width: 28px;
+    height: 20px;
+  }
+
+  .arabic {
+    font-size: 0.94rem;
+  }
+}

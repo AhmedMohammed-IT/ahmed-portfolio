@@ -26,11 +26,23 @@ export const profile = {
     { icon: 'briefcase', text: 'حضوري أو عن بُعد، في أي مدينة بالسعودية' },
   ],
 
-  terminal: [
-    { command: 'cases --daily', output: '~100 حالة للعملاء والشركاء' },
-    { command: 'accounts --verified', output: '+6,000 حساب مستخدم وشريك' },
-    { command: 'it-support --users', output: '~15 موظفًا أدعمهم تقنيًا' },
-    { command: 'build --current', output: 'نظام طلبات لمطعم متعدد الفروع' },
+  // الواجهة الرئيسية (حسب التصميم المعتمد)
+  hero: {
+    greeting: 'مرحباً.. أنا',
+    displayName: 'أحمد محمد',
+    altName: 'Ahmed Mohammed',
+    headline: 'أخصائي دعم تقني وتطوير الأنظمة',
+    slogan: 'أحول التحديات التقنية إلى حلول مبتكرة … لأصنع فرقاً حقيقياً',
+    motto: ['طموح أكبر ..', 'وقادر على تحقيقه'],
+    portraitAlt: 'صورة أحمد محمد',
+  },
+
+  // أرقام من السيرة الذاتية المعتمدة فقط
+  stats: [
+    { icon: 'inbox', value: '~100', label: 'حالة دعم أعالجها يوميًا' },
+    { icon: 'target', value: '+96%', label: 'تُحل من أول تواصل' },
+    { icon: 'userCheck', value: '+6,000', label: 'حساب فعّلته وتحققت منه' },
+    { icon: 'award', value: '3', label: 'شهادات متخصصة' },
   ],
 }
 

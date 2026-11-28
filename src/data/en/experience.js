@@ -6,7 +6,8 @@ export const experience = [
   {
     id: 'app-support-2026',
     role: 'App Support & Customer Service Specialist',
-    company: 'App-Based Services Company (Confidential)',
+    // The employer is named only when VITE_EMPLOYER_NAME is set for a build; it is not stored in the repository.
+    company: import.meta.env.VITE_EMPLOYER_NAME || 'App-Based Services Company (Confidential)',
     location: 'Saudi Arabia',
     start: 'Jan 2026',
     end: 'Present',
@@ -18,9 +19,12 @@ export const experience = [
         icon: 'lifebuoy',
         title: 'Support',
         items: [
-          'Handle ~100 inquiries, complaints and app/account incidents a day by WhatsApp and phone, resolving most at first contact.',
+          'Handle ~100 inquiries, complaints and app/account incidents a day by WhatsApp and phone.',
           'Clear every open case by the end of each 8-hour shift; escalate only what needs another team, with clearly documented details.',
           'Follow each case through to closure and keep the customer informed.',
+          'Resolve 96%+ of cases at first contact.',
+          'Spot system issues while handling cases and report them to the development team.',
+          'Trained 6 new hires on case handling, canned responses and the support workflow.',
         ],
       },
       {

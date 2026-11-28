@@ -3,6 +3,14 @@
  * Education and Skills, so they are not repeated here.
  */
 export const about = {
+  summary:
+    'Information Technology graduate with hands-on experience supporting an app, its customers and staff. I build full-stack web projects myself, and I like fixing problems at the root and improving how work gets done.',
+  chips: [
+    { icon: 'lightbulb', label: 'Practical solutions' },
+    { icon: 'users', label: 'Teamwork' },
+    { icon: 'trending', label: 'Always improving' },
+  ],
+
   story: [
     "I'm an Information Technology graduate working in application support for an app-based service in Saudi Arabia. Every day I troubleshoot app and account issues for customers and service partners, verify accounts, and help colleagues with hardware, software, Windows and network problems.",
     'Support work keeps me close to real problems: what confuses people, where data goes wrong, and which small fixes save the most time. Small data errors often become bigger support problems later, so I check records carefully before they reach a customer.',

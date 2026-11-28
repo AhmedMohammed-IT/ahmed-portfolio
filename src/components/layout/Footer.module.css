@@ -1,47 +1,77 @@
 .footer {
+  margin-top: var(--card-gap);
+  padding-block: 18px 14px;
   border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
-  padding-block: 48px 28px;
+  background: var(--bg-soft);
 }
 
 .inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
 }
 
-.name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.logo {
+  display: inline-flex;
 }
 
-.field {
-  margin-top: 2px;
-  color: var(--accent);
-  font-size: 0.8rem;
+.slogan {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
 }
 
-.line {
-  margin-top: 14px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+.slogan svg {
+  color: #ee6a72;
+  fill: currentColor;
 }
 
+.links,
 .social {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+}
+
+.links a {
+  display: block;
+  padding: 8px 10px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.links a:hover,
+.social a:hover {
+  color: var(--accent);
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
 }
 
 .legal {
-  margin-top: 36px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  margin-top: 10px;
   color: var(--text-faint);
-  font-size: 0.85rem;
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+@media (min-width: 961px) {
+  .inner {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 961px) {
+  :global([dir='rtl']) .inner {
+    flex-direction: row-reverse;
+  }
 }

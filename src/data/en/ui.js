@@ -1,13 +1,41 @@
 /** Interface text: navigation, section headings, button labels, form copy. */
 export const ui = {
   nav: [
+    { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'education', label: 'Education' },
+    { id: 'cv', label: 'CV' },
     { id: 'contact', label: 'Contact' },
   ],
+
+  home: {
+    about: 'About me',
+    moreAbout: 'More about me',
+    less: 'Show less',
+    statsLabel: 'Numbers from my work',
+    skills: 'Technical skills',
+    skillsText: 'What I use at work and in my projects',
+    allSkills: 'All skills',
+    projects: 'Featured projects',
+    projectsText: 'Real examples of my work',
+    allProjects: 'View all projects',
+    education: 'Education & certificates',
+    experience: 'Work experience',
+    experienceText: 'Daily work, in real numbers',
+    details: 'View details',
+    hideDetails: 'Hide details',
+    contact: "Let's talk",
+    contactText: 'Happy to discuss a new opportunity or answer a question',
+    writeMessage: 'Write a message',
+    footerSlogan: 'Together toward a better tech future',
+    scroll: 'Scroll down',
+    caseStudy: 'Case study',
+    visit: 'Visit project',
+    projectsPage: 'All projects',
+    role: 'My role',
+  },
 
   common: {
     skipToContent: 'Skip to content',

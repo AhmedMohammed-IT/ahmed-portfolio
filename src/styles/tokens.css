@@ -1,65 +1,74 @@
-/* Design tokens — the single place to tune colours, type, spacing and motion. */
+/* Design tokens — Milafi identity: deep navy, warm gold, calm blue. */
 :root {
-  /* Inter covers Latin glyphs; Tajawal fills in Arabic glyphs in the same paragraph automatically. */
-  --font-sans: 'Inter Variable', 'Inter', 'Tajawal', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-hand: 'Aref Ruqaa', 'IBM Plex Sans Arabic', cursive;
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  /* Every card on the site shares one radius and one padding, so sections feel like one system. */
-  --radius-card: 20px;
+  --radius-card: 16px;
   --radius-lg: var(--radius-card);
   --radius-xl: var(--radius-card);
-  --card-pad: clamp(22px, 3.5vw, 32px);
-  --card-gap: clamp(16px, 2.5vw, 24px);
+  --card-pad: clamp(18px, 2.4vw, 26px);
+  --card-gap: 22px;
 
-  --container: 1120px;
-  --gutter: clamp(20px, 5vw, 40px);
+  --container: 1170px;
+  --gutter: clamp(14px, 3vw, 28px);
   --nav-h: 68px;
-  --section-space: clamp(72px, 10vw, 120px);
+  --section-space: clamp(56px, 8vw, 96px);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* Dark is the primary theme: deep navy + one calm blue accent. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b1220;
-  --bg-soft: #0e1729;
-  --surface: #121c31;
-  --surface-2: #182640;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.32);
-  --text: #e8edf7;
-  --text-muted: #9fb0c8;
-  --text-faint: #7c8ca6;
-  --accent: #7db4ff;
-  --accent-soft: rgba(125, 180, 255, 0.12);
-  --accent-line: rgba(125, 180, 255, 0.4);
-  --on-accent: #06101f;
-  --grid-line: rgba(148, 163, 184, 0.07);
-  --glow: rgba(59, 130, 246, 0.16);
-  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --bg: #050f24;
+  --bg-soft: #081530;
+  --surface: #0c1a36;
+  --surface-2: #132446;
+  --panel: linear-gradient(160deg, rgba(24, 44, 82, 0.62), rgba(10, 23, 48, 0.74));
+  --border: rgba(150, 180, 230, 0.17);
+  --border-strong: rgba(150, 180, 230, 0.34);
+  --text: #f4f7ff;
+  --text-muted: #c3cee4;
+  --text-faint: #8e9cba;
+  --accent: #f3bb72;
+  --accent-soft: rgba(243, 187, 114, 0.12);
+  --accent-line: rgba(243, 187, 114, 0.55);
+  --on-accent: #131a2b;
+  --gold-fill: linear-gradient(135deg, #f8cd8e, #eba95c);
+  --blue: #6fb8f6;
+  --track: rgba(150, 180, 230, 0.16);
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --glow: rgba(52, 112, 220, 0.2);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.75);
+  --nav-bg: rgba(6, 17, 40, 0.9);
   --terminal-bg: #0a1424;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f6f8fc;
-  --bg-soft: #edf2f9;
+  --bg: #f5f6fb;
+  --bg-soft: #ebeef6;
   --surface: #ffffff;
-  --surface-2: #f1f5fb;
-  --border: rgba(15, 23, 42, 0.11);
-  --border-strong: rgba(15, 23, 42, 0.24);
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-faint: #64748b;
-  --accent: #1d4ed8;
-  --accent-soft: rgba(29, 78, 216, 0.08);
-  --accent-line: rgba(29, 78, 216, 0.35);
-  --on-accent: #ffffff;
-  --grid-line: rgba(15, 23, 42, 0.06);
+  --surface-2: #f2f4fa;
+  --panel: linear-gradient(160deg, #ffffff, #fafbfe);
+  --border: rgba(16, 32, 66, 0.11);
+  --border-strong: rgba(16, 32, 66, 0.24);
+  --text: #0c1a36;
+  --text-muted: #3d4a68;
+  --text-faint: #5d6a87;
+  --accent: #8a500a;
+  --accent-soft: rgba(176, 107, 22, 0.1);
+  --accent-line: rgba(147, 87, 13, 0.45);
+  --on-accent: #131a2b;
+  --gold-fill: linear-gradient(135deg, #f8cd8e, #eba95c);
+  --blue: #1f6fc2;
+  --track: rgba(16, 32, 66, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.04);
   --glow: rgba(59, 130, 246, 0.14);
-  --shadow: 0 24px 50px -30px rgba(15, 23, 42, 0.28);
+  --shadow: 0 22px 46px -30px rgba(15, 23, 42, 0.3);
+  --nav-bg: rgba(245, 246, 251, 0.93);
   --terminal-bg: #0f1a2e;
 }

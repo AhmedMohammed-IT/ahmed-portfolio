@@ -1,0 +1,10 @@
+/* the first row sits slightly over the bottom of the hero, as in the design */
+.body {
+  position: relative;
+  z-index: 3;
+  margin-top: -16px;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
