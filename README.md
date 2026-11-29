@@ -9,7 +9,7 @@ Built with **React 19 + Vite + JavaScript**, React Router, Lucide icons and plai
 
 - Design: deep navy, warm gold, glass panels. Home order: hero, about, numbers, skills, projects, education, experience, contact.
 - Arabic is the default language; English and the light theme are one click away and remembered.
-- Portrait: `public/portrait.webp` (transparent background, about 1000 x 1016). Replace this one file to change the photo.
+- Portrait: `public/portrait.webp` (office photo, about 1214 x 1295) and `public/portrait-720.webp` for phones. Replace both to change the photo.
 - Employer name: not stored in the repository. A build shows it only when `VITE_EMPLOYER_NAME` is set.
 - Numbers come from the CV (`profile.stats`). Skill bars show levels (daily / working / building), not percentages.
 - Fonts are self-hosted in `src/assets/fonts` (SIL Open Font License).

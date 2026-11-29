@@ -120,17 +120,16 @@
   position: relative;
 }
 
+/* the photo reaches a little under the menu bar; its edges melt into the navy backdrop */
 .portrait {
   position: absolute;
-  right: 4%;
-  bottom: 0;
+  top: -42px;
+  right: 7%;
   width: auto;
   max-width: none;
-  height: 97%;
-  filter: drop-shadow(-14px 0 26px rgba(96, 156, 255, 0.28)) drop-shadow(18px 8px 30px rgba(0, 0, 0, 0.38));
-  /* the photo's own left and bottom edges melt into the backdrop */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%), linear-gradient(to top, transparent 0, #000 16%);
-  mask-image: linear-gradient(to right, transparent 0, #000 9%), linear-gradient(to top, transparent 0, #000 16%);
+  height: calc(100% + 92px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 13%, #000 70%, transparent 93%);
+  mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 13%, #000 70%, transparent 93%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   animation: appear 0.9s var(--ease) both;
@@ -145,6 +144,7 @@
   justify-items: center;
   transform: rotate(-7deg);
   color: var(--text);
+  text-shadow: 0 2px 14px rgba(3, 10, 28, 0.85);
   font-family: var(--font-hand);
   font-size: clamp(1.3rem, 2.3vw, 1.95rem);
   font-weight: 700;
@@ -154,6 +154,10 @@
 
 :global([dir='rtl']) .motto {
   direction: rtl;
+}
+
+:global([data-theme='light']) .motto {
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
 }
 
 .motto svg {
@@ -187,8 +191,7 @@
   }
 
   .portrait {
-    right: -3%;
-    height: 86%;
+    right: -4%;
   }
 }
 
@@ -197,24 +200,29 @@
   .stage {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    width: 100%;
   }
 
   .visual {
     order: -1;
-    height: clamp(300px, 92vw, 430px);
+    height: clamp(340px, 108vw, 520px);
   }
 
   .portrait {
-    right: auto;
-    left: 50%;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
     height: 100%;
-    /* the face sits on the left part of the picture, so the picture is nudged to centre it */
-    translate: -40% 0;
+    object-fit: cover;
+    /* keeps the face in the middle of the narrow frame */
+    object-position: 68% 6%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 74%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 74%, transparent 100%);
   }
 
   .copy {
-    margin-top: -34px;
-    padding-block: 0 30px;
+    margin-top: -46px;
+    padding: 0 var(--gutter) 30px;
   }
 
   .greetingRow {
@@ -233,5 +241,22 @@
 
   .actions :global(.pill) {
     flex: 1 1 100%;
+  }
+}
+
+/* tablets: the whole pose stays in frame, with soft sides */
+@media (min-width: 560px) and (max-width: 860px) {
+  .visual {
+    height: 600px;
+  }
+
+  .portrait {
+    left: 50%;
+    width: 560px;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 }

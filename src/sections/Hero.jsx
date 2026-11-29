@@ -53,7 +53,16 @@ export function Hero() {
         </div>
 
         <div className={styles.visual}>
-          <img src="/portrait.webp" alt={hero.portraitAlt} width="996" height="1016" fetchPriority="high" className={styles.portrait} />
+          <img
+            src="/portrait.webp"
+            srcSet="/portrait-720.webp 720w, /portrait.webp 1214w"
+            sizes="(max-width: 860px) 100vw, 560px"
+            alt={hero.portraitAlt}
+            width="1214"
+            height="1295"
+            fetchPriority="high"
+            className={styles.portrait}
+          />
         </div>
 
         <p className={styles.motto}>
